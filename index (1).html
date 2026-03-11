@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crozet Creamery — Handcrafted Ice Cream in Crozet, VA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #FFFFFF;
+      --vanilla:  #E8F5F4;
+      --caramel:  #4AACA0;
+      --chocolate:#2C3E50;
+      --strawberry:#E8735A;
+      --mint:     #3D9E93;
+      --dusty:    #4AACA0;
+      --pale:     #F2FAF9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--chocolate);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: .4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--vanilla);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em;
+      color: var(--chocolate);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--strawberry); }
+
+    nav ul {
+      list-style: none;
+      display: flex; gap: 2.5rem;
+    }
+    nav ul a {
+      font-size: .85rem; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--chocolate); opacity: .7;
+      transition: opacity .2s, color .2s;
+    }
+    nav ul a:hover { opacity: 1; color: var(--strawberry); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 4rem 5rem 6rem;
+      position: relative;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem; font-weight: 500; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--caramel);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 5.5vw, 6rem);
+      font-weight: 900; line-height: 1.0;
+      color: var(--chocolate);
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em { font-style: italic; color: var(--strawberry); }
+
+    .hero-body {
+      font-size: 1.05rem; line-height: 1.75;
+      color: var(--chocolate); opacity: .75;
+      max-width: 440px;
+      margin-bottom: 2.8rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block; padding: .9rem 2.2rem;
+      font-size: .9rem; font-weight: 500; letter-spacing: .04em;
+      text-decoration: none; border-radius: 100px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.13); }
+
+    .btn-primary {
+      background: var(--strawberry); color: #fff;
+    }
+    .btn-secondary {
+      background: transparent; color: var(--chocolate);
+      border: 1.5px solid var(--chocolate);
+    }
+
+    .hero-right {
+      background: var(--mint);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Decorative scoops built in CSS */
+    .scoop-stage {
+      position: relative; width: 340px; height: 440px;
+    }
+
+    .scoop {
+      position: absolute; border-radius: 50%;
+      animation: float 4s ease-in-out infinite alternate;
+    }
+    .scoop-1 {
+      width: 180px; height: 180px; bottom: 60px; left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at 35% 35%, #FFFFFF, #E8F5F4);
+      box-shadow: 0 20px 60px rgba(0,0,0,.2);
+      animation-delay: 0s;
+    }
+    .scoop-2 {
+      width: 155px; height: 155px; bottom: 190px; left: 50%;
+      transform: translateX(-60%);
+      background: radial-gradient(circle at 35% 35%, #F4A090, #E8735A);
+      box-shadow: 0 20px 50px rgba(0,0,0,.2);
+      animation-delay: .5s;
+    }
+    .scoop-3 {
+      width: 145px; height: 145px; bottom: 310px; left: 50%;
+      transform: translateX(-40%);
+      background: radial-gradient(circle at 35% 35%, #A8DDD9, #4AACA0);
+      box-shadow: 0 20px 40px rgba(0,0,0,.2);
+      animation-delay: 1s;
+    }
+    /* Cone shape */
+    .cone {
+      position: absolute; bottom: -10px; left: 50%;
+      transform: translateX(-50%);
+      width: 0; height: 0;
+      border-left: 55px solid transparent;
+      border-right: 55px solid transparent;
+      border-top: 130px solid #2C8A7E;
+      filter: drop-shadow(0 8px 20px rgba(0,0,0,.5));
+    }
+    .cone::after {
+      content: '';
+      position: absolute; top: -130px; left: -55px;
+      width: 110px; height: 50px;
+      background: repeating-linear-gradient(
+        45deg, rgba(255,255,255,.05) 0px, rgba(255,255,255,.05) 2px, transparent 2px, transparent 10px
+      );
+    }
+
+    /* Sprinkles */
+    .sprinkle {
+      position: absolute; width: 6px; height: 14px;
+      border-radius: 3px;
+      animation: twirl 6s linear infinite;
+    }
+    @keyframes twirl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes float { from { transform: translateX(-50%) translateY(0); } to { transform: translateX(-50%) translateY(-14px); } }
+
+    .hero-badge {
+      position: absolute; top: 3rem; right: 3rem;
+      width: 110px; height: 110px;
+      border: 2px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      animation: spin-slow 20s linear infinite;
+    }
+    .hero-badge-inner {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .hero-badge-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: #fff;
+      line-height: 1;
+    }
+    .hero-badge-text {
+      font-size: .6rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+    }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* Circular badge text using SVG */
+    .badge-ring {
+      position: absolute; inset: 0;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--strawberry); overflow: hidden;
+      padding: .85rem 0;
+      border-top: 2px solid var(--chocolate);
+      border-bottom: 2px solid var(--chocolate);
+    }
+    .marquee-track {
+      display: flex; gap: 3rem;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-style: italic; color: #fff;
+      flex-shrink: 0;
+    }
+    .marquee-track span::before {
+      content: '✦'; margin-right: 3rem; opacity: .6;
+    }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 7rem 6rem; }
+    .section-label {
+      font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--caramel); font-weight: 500; margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--chocolate); margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--strawberry); }
+
+    /* ── ABOUT ── */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      background: var(--pale);
+    }
+
+    .about-img {
+      position: relative; aspect-ratio: 4/5; overflow: hidden;
+      border-radius: 4px;
+    }
+    .about-img-bg {
+      position: absolute; inset: 0;
+      background: var(--vanilla);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Big decorative scoop illustration */
+    .illus-bowl {
+      width: 260px; height: 260px; position: relative;
+    }
+    .bowl-base {
+      position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 100px;
+      background: var(--chocolate);
+      border-radius: 0 0 100px 100px;
+    }
+    .bowl-scoop-a {
+      position: absolute; bottom: 80px; left: 50%;
+      transform: translateX(-50%);
+      width: 140px; height: 140px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF, #E8F5F4);
+      box-shadow: 0 10px 40px rgba(44,62,80,.2);
+    }
+    .bowl-scoop-b {
+      position: absolute; bottom: 135px; left: calc(50% - 55px);
+      width: 110px; height: 110px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F4A090, #E8735A);
+      box-shadow: 0 10px 30px rgba(44,62,80,.2);
+    }
+    .bowl-scoop-c {
+      position: absolute; bottom: 135px; left: calc(50% + 5px);
+      width: 100px; height: 100px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #A8DDD9, #4AACA0);
+      box-shadow: 0 10px 30px rgba(44,62,80,.2);
+    }
+    .cherry {
+      position: absolute; bottom: 220px; left: 50%; transform: translateX(-50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FF6B6B, #C0392B);
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    }
+    .cherry::after {
+      content: '';
+      position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%) rotate(-20deg);
+      width: 2px; height: 14px;
+      background: var(--caramel); border-radius: 2px;
+    }
+
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .stat-card {
+      background: var(--cream); border: 1.5px solid var(--vanilla);
+      border-radius: 8px; padding: 1.5rem;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 900; color: var(--strawberry);
+      line-height: 1;
+    }
+    .stat-desc {
+      font-size: .82rem; color: var(--chocolate); opacity: .65;
+      margin-top: .3rem; line-height: 1.4;
+    }
+
+    /* ── FLAVORS ── */
+    .flavors-section { background: var(--chocolate); }
+    .flavors-section .section-label { color: #7DCFC9; }
+    .flavors-section .section-title { color: var(--cream); }
+    .flavors-section .section-title em { color: #F4A090; }
+
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .flavor-card {
+      border-radius: 12px; padding: 2rem;
+      position: relative; overflow: hidden;
+      cursor: default;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .flavor-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    }
+    .flavor-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,.15);
+      transition: opacity .3s;
+    }
+    .flavor-card:hover::before { opacity: 0; }
+
+    .flavor-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      margin-bottom: 1.2rem;
+      position: relative;
+    }
+    .flavor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700; color: #fff;
+      margin-bottom: .5rem;
+    }
+    .flavor-desc {
+      font-size: .85rem; line-height: 1.6;
+      color: rgba(255,255,255,.75);
+    }
+    .flavor-tag {
+      display: inline-block; margin-top: 1rem;
+      padding: .3rem .9rem;
+      background: rgba(255,255,255,.15); border-radius: 100px;
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+    }
+
+    .f1 { background: linear-gradient(135deg, #4AACA0, #2C8A7E); }
+    .f2 { background: linear-gradient(135deg, #E8735A, #C4583F); }
+    .f3 { background: linear-gradient(135deg, #5BBDB5, #3D9E93); }
+    .f4 { background: linear-gradient(135deg, #E89A5A, #C47A3F); }
+    .f5 { background: linear-gradient(135deg, #7DCFC9, #4AACA0); }
+    .f6 { background: linear-gradient(135deg, #D96B52, #B5503A); }
+
+    .flavors-footer {
+      margin-top: 3rem; text-align: center;
+      color: rgba(253,246,236,.55);
+      font-size: .9rem; font-style: italic;
+    }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--cream); }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1rem; margin-top: 3rem;
+    }
+    .menu-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      padding: 1.6rem; background: var(--pale);
+      border: 1.5px solid var(--vanilla); border-radius: 10px;
+      transition: border-color .2s, transform .2s;
+    }
+    .menu-item:hover {
+      border-color: var(--caramel);
+      transform: translateX(4px);
+    }
+    .menu-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .menu-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--chocolate); margin-bottom: .3rem;
+    }
+    .menu-desc {
+      font-size: .85rem; color: var(--chocolate); opacity: .65;
+      line-height: 1.55;
+    }
+
+    /* ── INFO STRIP ── */
+    .info-strip {
+      background: var(--strawberry);
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 4rem 6rem; gap: 2rem;
+    }
+    .info-block { text-align: center; }
+    .info-icon {
+      font-size: 2rem; margin-bottom: .8rem; display: block;
+    }
+    .info-label {
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.7); margin-bottom: .5rem;
+    }
+    .info-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: #fff;
+      line-height: 1.35;
+    }
+
+    /* ── HOURS ── */
+    .hours-section {
+      background: var(--pale);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .hours-table { width: 100%; margin-top: 2rem; border-collapse: collapse; }
+    .hours-table tr { border-bottom: 1px solid var(--vanilla); }
+    .hours-table td { padding: .85rem 0; font-size: .95rem; }
+    .hours-table td:first-child { color: var(--chocolate); opacity: .6; }
+    .hours-table td:last-child {
+      text-align: right; font-weight: 500; color: var(--chocolate);
+    }
+    .hours-table .today td { color: var(--strawberry) !important; opacity: 1 !important; font-weight: 700; }
+
+    .map-placeholder {
+      background: var(--vanilla);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--vanilla);
+    }
+    .map-placeholder iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border: none;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--chocolate); }
+    .testimonials .section-title { color: var(--cream); }
+    .testimonials .section-label { color: #7DCFC9; }
+    .testimonials .section-title em { color: #F4A090; }
+
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; padding: 2rem;
+    }
+    .review-stars { color: #7DCFC9; font-size: 1rem; margin-bottom: 1rem; }
+    .review-text {
+      font-style: italic; font-size: .92rem; line-height: 1.75;
+      color: rgba(253,246,236,.8); margin-bottom: 1.5rem;
+    }
+    .review-author {
+      font-size: .8rem; font-weight: 500; letter-spacing: .06em;
+      text-transform: uppercase; color: rgba(253,246,236,.4);
+    }
+
+    /* ── COMMUNITY ── */
+    .community {
+      background: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .community-card {
+      background: var(--pale); border: 1.5px solid var(--vanilla);
+      border-radius: 12px; padding: 2.5rem; margin-top: 1.5rem;
+    }
+    .community-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--chocolate);
+      margin-bottom: .6rem;
+    }
+    .community-card-text {
+      font-size: .88rem; line-height: 1.7; color: var(--chocolate); opacity: .7;
+    }
+    .community-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 900; color: var(--strawberry);
+      margin: 1rem 0 .3rem;
+    }
+
+    /* ── CATERING SECTION ── */
+    .catering-section {
+      background: var(--chocolate);
+      padding: 7rem 6rem;
+    }
+    .catering-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .catering-section .section-label { color: var(--caramel); }
+    .catering-section .section-title { color: var(--cream); }
+    .catering-section .section-title em { color: var(--strawberry); }
+
+    .catering-packages {
+      display: flex; flex-direction: column; gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .pkg-card {
+      border-radius: 10px; padding: 1.4rem 1.6rem;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.04);
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      transition: background .2s, border-color .2s;
+      cursor: default;
+    }
+    .pkg-card:hover {
+      background: rgba(255,255,255,.08);
+      border-color: var(--caramel);
+    }
+    .pkg-emoji { font-size: 1.6rem; flex-shrink: 0; line-height: 1; padding-top: .1rem; }
+    .pkg-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--cream);
+      margin-bottom: .25rem;
+    }
+    .pkg-desc { font-size: .84rem; line-height: 1.6; color: rgba(253,246,236,.6); }
+    .pkg-price {
+      margin-top: .5rem; display: inline-block;
+      font-size: .75rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--caramel); font-weight: 500;
+    }
+
+    /* ── INQUIRY FORM ── */
+    .inquiry-form-wrap {
+      background: var(--cream); border-radius: 16px;
+      padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .inquiry-form-wrap::before {
+      content: '✦';
+      position: absolute; top: -1rem; right: 1.5rem;
+      font-size: 8rem; color: var(--vanilla); line-height: 1;
+      pointer-events: none;
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--chocolate);
+      margin-bottom: .4rem;
+    }
+    .form-subtitle {
+      font-size: .85rem; color: var(--chocolate); opacity: .6;
+      margin-bottom: 1.8rem; line-height: 1.5;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-group label {
+      font-size: .75rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--chocolate); opacity: .55;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: .8rem 1rem;
+      background: var(--pale); border: 1.5px solid var(--vanilla);
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif; font-size: .92rem;
+      color: var(--chocolate);
+      outline: none; transition: border-color .2s, box-shadow .2s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 3px rgba(192,122,47,.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233A1F0D' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 1rem center;
+      padding-right: 2.5rem; cursor: pointer;
+    }
+
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: var(--strawberry); color: #fff;
+      border: none; border-radius: 100px;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 500;
+      letter-spacing: .04em; cursor: pointer;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(224,92,106,.4);
+    }
+    .form-submit:active { transform: translateY(0); }
+
+    .form-success {
+      display: none; text-align: center; padding: 2rem 0;
+    }
+    .form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--chocolate);
+      margin-bottom: .5rem;
+    }
+    .form-success-text { font-size: .9rem; color: var(--chocolate); opacity: .65; }
+
+    @media (max-width: 900px) {
+      .catering-section { padding: 4rem 2rem; }
+      .catering-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--chocolate);
+      padding: 5rem 6rem 3rem;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; color: var(--cream);
+    }
+    .footer-brand span { color: var(--strawberry); }
+    .footer-tagline {
+      margin-top: .8rem;
+      font-size: .88rem; line-height: 1.7;
+      color: rgba(253,246,236,.5);
+      max-width: 280px;
+    }
+    .footer-heading {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: #7DCFC9; margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: .65rem; }
+    .footer-links a {
+      font-size: .9rem; color: rgba(253,246,236,.55);
+      text-decoration: none; transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 2rem;
+    }
+    .footer-copy {
+      font-size: .8rem; color: rgba(253,246,236,.3);
+    }
+    .footer-social { display: flex; gap: 1.2rem; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: .9rem;
+      color: rgba(255,255,255,.5);
+      transition: border-color .2s, color .2s;
+    }
+    .footer-social a:hover { border-color: var(--strawberry); color: var(--strawberry); }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 3rem 2rem; }
+      .hero-right { height: 320px; }
+      section { padding: 4rem 2rem; }
+      .about, .hours-section, .community { grid-template-columns: 1fr; }
+      .flavors-grid, .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .info-strip { grid-template-columns: 1fr; padding: 3rem 2rem; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .flavors-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">Crozet<span>Creamery</span></a>
+    <ul>
+      <li><a href="#flavors">Flavors</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#hours">Visit</a></li>
+      <li><a href="#catering">Catering</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Handcrafted Daily · Crozet, Virginia</p>
+      <h1 class="hero-title">
+        Every Scoop<br>
+        a <em>Small</em><br>
+        Batch Story
+      </h1>
+      <p class="hero-body">
+        Nestled in the heart of Piedmont Place, we make our ice cream fresh each day from the finest local ingredients — rotating flavors, soulful classics, and dairy-free delights for every palate.
+      </p>
+      <div class="btn-group">
+        <a href="#flavors" class="btn btn-primary">Today's Flavors</a>
+        <a href="#hours" class="btn btn-secondary">Find Us</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- Spinning badge -->
+      <div class="hero-badge">
+        <svg class="badge-ring" viewBox="0 0 110 110">
+          <path id="circle-path" fill="none" d="M 55,55 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"/>
+          <text font-size="9.5" fill="rgba(255,255,255,0.55)" font-family="DM Sans, sans-serif" letter-spacing="2.5">
+            <textPath href="#circle-path">SMALL BATCH · DAILY MADE · CROZET VA · </textPath>
+          </text>
+        </svg>
+        <div class="hero-badge-inner">
+          <span class="hero-badge-num">✦</span>
+          <span class="hero-badge-text">Since 2017</span>
+        </div>
+      </div>
+
+      <!-- CSS Ice cream cone -->
+      <div class="scoop-stage">
+        <div class="cone"></div>
+        <div class="scoop scoop-1"></div>
+        <div class="scoop scoop-2"></div>
+        <div class="scoop scoop-3"></div>
+
+        <!-- Floating sprinkles -->
+        <div class="sprinkle" style="background:#E8735A;top:30px;left:60px;transform:rotate(30deg);animation-delay:0s;"></div>
+        <div class="sprinkle" style="background:#4AACA0;top:80px;right:40px;transform:rotate(-45deg);animation-delay:1.2s;"></div>
+        <div class="sprinkle" style="background:#7DCFC9;top:160px;left:30px;transform:rotate(15deg);animation-delay:2.1s;"></div>
+        <div class="sprinkle" style="background:#fff;top:200px;right:60px;transform:rotate(-20deg);animation-delay:.7s;"></div>
+        <div class="sprinkle" style="background:#E8735A;top:260px;left:70px;transform:rotate(60deg);animation-delay:1.8s;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Whiskey Fig</span><span>Java Chip</span><span>Salted Caramel</span>
+      <span>Strawberry Shortcake</span><span>Paw Paw</span><span>Mint Chocolate Chip</span>
+      <span>Rice Krispy</span><span>Lemon Sorbet</span><span>Brown Butter Pecan</span>
+      <span>Grapefruit Sorbet</span><span>Vanilla Bean</span><span>Dark Chocolate Fudge</span>
+      <!-- duplicate for seamless loop -->
+      <span>Whiskey Fig</span><span>Java Chip</span><span>Salted Caramel</span>
+      <span>Strawberry Shortcake</span><span>Paw Paw</span><span>Mint Chocolate Chip</span>
+      <span>Rice Krispy</span><span>Lemon Sorbet</span><span>Brown Butter Pecan</span>
+      <span>Grapefruit Sorbet</span><span>Vanilla Bean</span><span>Dark Chocolate Fudge</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about reveal">
+    <div class="about-img">
+      <div class="about-img-bg">
+        <div class="illus-bowl">
+          <div class="bowl-scoop-c"></div>
+          <div class="bowl-scoop-b"></div>
+          <div class="bowl-scoop-a"></div>
+          <div class="cherry"></div>
+          <div class="bowl-base"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">Made from<br><em>Scratch</em>, Daily</h2>
+      <p style="font-size:.97rem;line-height:1.8;opacity:.75;max-width:480px;margin-bottom:1.5rem;">
+        Reminiscent of a bygone era, Crozet Creamery brings you the finest handcrafted ice cream, made in small batches right in our shop at Piedmont Place. We use only the finest ingredients, sourced locally when possible, with a rotating menu that keeps every visit a new adventure.
+      </p>
+      <p style="font-size:.97rem;line-height:1.8;opacity:.75;max-width:480px;">
+        Whether you're discovering an unexpected flavor like Whiskey Fig or reaching for the comfort of a classic scoop, we craft every batch to ensure perfection — one lick at a time. Dairy-free options always available.
+      </p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">Daily</div>
+          <div class="stat-desc">Every batch made fresh that morning</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">30+</div>
+          <div class="stat-desc">Rotating flavors throughout the year</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">100%</div>
+          <div class="stat-desc">Handcrafted, taste-tested in-house</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">DF</div>
+          <div class="stat-desc">Dairy-free options always in stock</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAVORS -->
+  <section class="flavors-section reveal" id="flavors">
+    <p class="section-label">Signature Flavors</p>
+    <h2 class="section-title">Rotating <em>Creations</em></h2>
+    <div class="flavors-grid">
+      <div class="flavor-card f1">
+        <div class="flavor-icon" style="background:rgba(255,255,255,.2);"></div>
+        <div class="flavor-name">Whiskey Fig</div>
+        <div class="flavor-desc">Smooth whiskey-infused base with ribbons of jammy fig and surprise caramelized sugar bits in every spoonful.</div>
+        <span class="flavor-tag">Fan Favorite</span>
+      </div>
+      <div class="flavor-card f2">
+        <div class="flavor-icon" style="background:rgba(255,255,255,.2);"></div>
+        <div class="flavor-name">Strawberry Shortcake</div>
+        <div class="flavor-desc">Sun-ripened local strawberries folded into creamy vanilla with buttery shortcake crumbles throughout.</div>
+        <span class="flavor-tag">Seasonal</span>
+      </div>
+      <div class="flavor-card f3">
+        <div class="flavor-icon" style="background:rgba(255,255,255,.2);"></div>
+        <div class="flavor-name">Paw Paw</div>
+        <div class="flavor-desc">Showcasing the exotic Virginia native fruit — tropical, custardy, and utterly unique to our region.</div>
+        <span class="flavor-tag">Local Specialty</span>
+      </div>
+      <div class="flavor-card f4">
+        <div class="flavor-icon" style="background:rgba(255,255,255,.2);"></div>
+        <div class="flavor-name">Salted Caramel</div>
+        <div class="flavor-desc">Rich housemade caramel swirled with a perfect hit of sea salt. Our best-selling milkshake flavor, too.</div>
+        <span class="flavor-tag">All-Time Classic</span>
+      </div>
+      <div class="flavor-card f5">
+        <div class="flavor-icon" style="background:rgba(255,255,255,.2);"></div>
+        <div class="flavor-name">Lemon Sorbet</div>
+        <div class="flavor-desc">Bright, tart, and impossibly refreshing. Dairy-free and made with fresh-squeezed Virginia lemons.</div>
+        <span class="flavor-tag">Dairy-Free</span>
+      </div>
+      <div class="flavor-card f6">
+        <div class="flavor-icon" style="background:rgba(255,255,255,.2);"></div>
+        <div class="flavor-name">Java Chip</div>
+        <div class="flavor-desc">Bold espresso ice cream studded with chocolate chunks — a serious scoop for serious coffee lovers.</div>
+        <span class="flavor-tag">Staff Pick</span>
+      </div>
+    </div>
+    <p class="flavors-footer">
+      ✦ Flavors rotate weekly. Visit us or check our social media for today's lineup. ✦
+    </p>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section reveal" id="menu">
+    <p class="section-label">What We Serve</p>
+    <h2 class="section-title">The Full <em>Menu</em></h2>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#E8F5F4;">🍦</div>
+        <div>
+          <div class="menu-name">Scoops</div>
+          <div class="menu-desc">Single or double scoops of our daily-made flavors in a cup or waffle cone. Large scoops, always generous.</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#E8F5F4;">🥤</div>
+        <div>
+          <div class="menu-name">Milkshakes</div>
+          <div class="menu-desc">Thick, hand-spun shakes in any flavor. The Salted Caramel shake has achieved legendary status.</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#E8F5F4;">🍨</div>
+        <div>
+          <div class="menu-name">Sundaes</div>
+          <div class="menu-desc">Build-your-own sundaes with housemade hot fudge, whipped cream, and seasonal toppings.</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#E8F5F4;">🫙</div>
+        <div>
+          <div class="menu-name">Pints To-Go</div>
+          <div class="menu-desc">Hand-packed pints from the same fresh daily batches. Perfect for the road or stocking your freezer.</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#E8F5F4;">🎉</div>
+        <div>
+          <div class="menu-name">Event Catering</div>
+          <div class="menu-desc">We bring the scoop to you! Festivals, corporate events, birthdays — contact us to book.</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-icon" style="background:#E8F5F4;">🌿</div>
+        <div>
+          <div class="menu-name">Dairy-Free Options</div>
+          <div class="menu-desc">Creamy, luscious sorbets and dairy-free bases crafted with the same care as our classic flavors.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip reveal">
+    <div class="info-block">
+      <span class="info-icon">📍</span>
+      <div class="info-label">Location</div>
+      <div class="info-value">2025 Library Ave<br>Crozet, VA 22932</div>
+    </div>
+    <div class="info-block">
+      <span class="info-icon">📞</span>
+      <div class="info-label">Phone</div>
+      <div class="info-value">(434) 812-2401</div>
+    </div>
+    <div class="info-block">
+      <span class="info-icon">🌐</span>
+      <div class="info-label">Follow Along</div>
+      <div class="info-value">@CrozetCreamery</div>
+    </div>
+  </div>
+
+  <!-- HOURS + MAP -->
+  <section class="hours-section reveal" id="hours">
+    <div>
+      <p class="section-label">Plan Your Visit</p>
+      <h2 class="section-title">We're Open<br><em>Every Day</em></h2>
+      <p style="font-size:.93rem;line-height:1.75;opacity:.7;max-width:420px;margin-bottom:1.5rem;">
+        Find us at Piedmont Place in the heart of downtown Crozet. Parking is easy and the walk is short — a perfect reward after exploring the Blue Ridge foothills.
+      </p>
+      <table class="hours-table">
+        <tr><td>Monday</td><td>12:00 pm – 8:00 pm</td></tr>
+        <tr><td>Tuesday</td><td>12:00 pm – 8:00 pm</td></tr>
+        <tr><td>Wednesday</td><td>12:00 pm – 8:00 pm</td></tr>
+        <tr><td>Thursday</td><td>12:00 pm – 8:00 pm</td></tr>
+        <tr><td>Friday</td><td>12:00 pm – 9:00 pm</td></tr>
+        <tr><td>Saturday</td><td>12:00 pm – 9:00 pm</td></tr>
+        <tr><td>Sunday</td><td>12:00 pm – 8:00 pm</td></tr>
+      </table>
+    </div>
+    <div class="map-placeholder">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3142.8!2d-78.706!3d38.0663!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b3872f0c8c8c0d%3A0x1234!2s2025+Library+Ave%2C+Crozet%2C+VA+22932!5e0!3m2!1sen!2sus!4v1"
+        allowfullscreen loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Crozet Creamery Map">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials reveal">
+    <p class="section-label">What People Say</p>
+    <h2 class="section-title">Pure <em>Delight</em>,<br>Every Visit</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The best milkshake I've ever had — and I'm a Salted Caramel fanatic. The ice cream here is impossibly rich yet somehow light and refreshing at the same time."</p>
+        <div class="review-author">— Verified Guest</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Whiskey Fig and Rice Krispy with marshmallow bits? I've never had flavors like these anywhere else. The staff went out of their way to make sure allergens were handled carefully too."</p>
+        <div class="review-author">— Verified Guest</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The sorbet is so creamy I was shocked it has no dairy! From Paw Paw to Grapefruit Sorbet — this is a local gem. One of those spots you want to tell everyone about but secretly keep to yourself."</p>
+        <div class="review-author">— Verified Guest</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section class="community reveal" id="community">
+    <div>
+      <p class="section-label">Community First</p>
+      <h2 class="section-title">A Scoop<br>That <em>Gives Back</em></h2>
+      <p style="font-size:.97rem;line-height:1.8;opacity:.75;max-width:460px;">
+        Crozet Creamery is more than a shop — it's a gathering place for the community we love. Through our Scoop Night program, we support local organizations with a percentage of every evening's sales.
+      </p>
+      <div class="community-card">
+        <div class="community-pct">25%</div>
+        <div class="community-card-title">Community Scoop Nights</div>
+        <div class="community-card-text">On Community Scoop Nights, we donate 25% of our sales and 100% of tips to a local organization of your choice — all you have to do is come scoop the ice cream alongside us!</div>
+      </div>
+    </div>
+    <div>
+      <div class="community-card" style="margin-top:0;">
+        <div class="community-card-title">🎉 Event Catering</div>
+        <div class="community-card-text" style="margin-top:.5rem;">From birthday parties to festivals, we bring our handcrafted ice cream to your event. Reach out to discuss your next celebration.</div>
+      </div>
+      <div class="community-card">
+        <div class="community-card-title">🫙 Bulk Pint Orders</div>
+        <div class="community-card-text" style="margin-top:.5rem;">Need ice cream for a crowd? We hand-pack pints for bulk orders and can help you provision for any size gathering — just get in touch.</div>
+      </div>
+      <div class="community-card">
+        <div class="community-card-title">💼 Join the Team</div>
+        <div class="community-card-text" style="margin-top:.5rem;">Love ice cream? We'd love to meet you. We welcome applicants 16+ for our team. Nothing is more fun than working — and eating — in an ice cream shop!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATERING INQUIRY -->
+  <section class="catering-section reveal" id="catering">
+    <div class="catering-inner">
+      <!-- Left: packages info -->
+      <div>
+        <p class="section-label">Events & Catering</p>
+        <h2 class="section-title">Bring the <em>Scoop</em><br>to Your Event</h2>
+        <p style="font-size:.95rem;line-height:1.8;color:rgba(253,246,236,.65);max-width:440px;margin-bottom:.5rem;">
+          Whether it's a backyard birthday, a corporate celebration, or a community festival — we'd love to be part of it. Fill out the form and we'll get back to you within 24 hours.
+        </p>
+        <div class="catering-packages">
+          <div class="pkg-card">
+            <div class="pkg-emoji">🍦</div>
+            <div>
+              <div class="pkg-name">Scoop Bar Setup</div>
+              <div class="pkg-desc">We bring our handcrafted ice cream to your venue in insulated containers with full serving setup — cones, cups, toppings, napkins, and a team member to scoop.</div>
+              <span class="pkg-price">Ideal for 25–200 guests · Pricing on inquiry</span>
+            </div>
+          </div>
+          <div class="pkg-card">
+            <div class="pkg-emoji">🫙</div>
+            <div>
+              <div class="pkg-name">Bulk Pint Orders</div>
+              <div class="pkg-desc">Pick your flavors and we'll hand-pack fresh pints for your event. Perfect for at-home parties, corporate gifting, or stocking a celebration freezer.</div>
+              <span class="pkg-price">Minimum 12 pints · Mix & match flavors</span>
+            </div>
+          </div>
+          <div class="pkg-card">
+            <div class="pkg-emoji">🌙</div>
+            <div>
+              <div class="pkg-name">Community Scoop Nights</div>
+              <div class="pkg-desc">Partner with us for a fundraiser at the shop. We donate 25% of sales + 100% of tips to your organization. You bring the community, we bring the cream.</div>
+              <span class="pkg-price">Non-profit & community groups welcome</span>
+            </div>
+          </div>
+          <div class="pkg-card">
+            <div class="pkg-emoji">🎪</div>
+            <div>
+              <div class="pkg-name">Festival & Market Appearances</div>
+              <div class="pkg-desc">We're experienced at high-volume outdoor events across the Charlottesville region. Let's talk logistics, booth needs, and flavor selection for your fest.</div>
+              <span class="pkg-price">Seasonal availability · Inquire early</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: inquiry form -->
+      <div class="inquiry-form-wrap">
+        <div id="inquiry-form-content">
+          <div class="form-title">Request a Quote</div>
+          <p class="form-subtitle">Tell us a little about your event and we'll be in touch with availability and pricing.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Your Name</label>
+              <input type="text" id="f-name" placeholder="Jane Smith" />
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email Address</label>
+              <input type="email" id="f-email" placeholder="jane@example.com" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-phone">Phone (optional)</label>
+              <input type="tel" id="f-phone" placeholder="(434) 555-0100" />
+            </div>
+            <div class="form-group">
+              <label for="f-date">Event Date</label>
+              <input type="date" id="f-date" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-type">Inquiry Type</label>
+              <select id="f-type">
+                <option value="" disabled selected>Select one…</option>
+                <option>Scoop Bar / On-Site Catering</option>
+                <option>Bulk Pint Order</option>
+                <option>Community Scoop Night</option>
+                <option>Festival / Market Appearance</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-guests">Estimated Guest Count</label>
+              <select id="f-guests">
+                <option value="" disabled selected>Select range…</option>
+                <option>Under 25</option>
+                <option>25 – 50</option>
+                <option>50 – 100</option>
+                <option>100 – 200</option>
+                <option>200+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-location">Event Location / Venue</label>
+            <input type="text" id="f-location" placeholder="Backyard, winery, office, park…" />
+          </div>
+
+          <div class="form-group">
+            <label for="f-message">Tell Us More</label>
+            <textarea id="f-message" placeholder="Any flavor preferences, dietary needs, special setup requests, or questions for us…"></textarea>
+          </div>
+
+          <button class="form-submit" onclick="submitInquiry()">Send Inquiry ✦</button>
+        </div>
+
+        <!-- Success state -->
+        <div class="form-success" id="inquiry-success">
+          <div class="form-success-icon">🍦</div>
+          <div class="form-success-title">We Got It!</div>
+          <p class="form-success-text">Thanks for reaching out. We'll review your event details and get back to you within 24 hours. We can't wait to scoop for you!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">Crozet<span>Creamery</span></div>
+        <p class="footer-tagline">Handcrafted ice cream, made fresh daily in the heart of Crozet, Virginia. One scoop at a time.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Visit</div>
+        <ul class="footer-links">
+          <li><a href="#hours">Hours & Location</a></li>
+          <li><a href="#flavors">Today's Flavors</a></li>
+          <li><a href="#menu">Full Menu</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Connect</div>
+        <ul class="footer-links">
+          <li><a href="https://www.facebook.com/crozetcreamery/" target="_blank">Facebook</a></li>
+          <li><a href="#community">Scoop Nights</a></li>
+          <li><a href="#community">Catering</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:4348122401">(434) 812-2401</a></li>
+          <li><a href="#">Employment</a></li>
+          <li><a href="#">Bulk Orders</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Crozet Creamery · 2025 Library Ave, Crozet VA 22932</span>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/crozetcreamery/" target="_blank" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">ig</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function submitInquiry() {
+      const name = document.getElementById('f-name').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const type = document.getElementById('f-type').value;
+      if (!name || !email || !type) {
+        const fields = [];
+        if (!name) fields.push('Name');
+        if (!email) fields.push('Email');
+        if (!type) fields.push('Inquiry Type');
+        alert('Please fill in: ' + fields.join(', '));
+        return;
+      }
+      document.getElementById('inquiry-form-content').style.display = 'none';
+      document.getElementById('inquiry-success').style.display = 'block';
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Highlight today's hours row
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.hours-table tr').forEach(tr => {
+      if (tr.cells[0] && tr.cells[0].textContent === today) tr.classList.add('today');
+    });
+  </script>
+</body>
+</html>
